@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Books</title>
+</head>
+<body>
+<h1>Books</h1>
+
+<form method="post" action="/books">
+    <select name="authorId" required>
+        <option value="" disabled selected>Select author</option>
+        <option th:each="a : ${authors}" th:value="${a.id}" th:text="${a.id + ' - ' + a.name}"></option>
+    </select>
+    <input name="title" placeholder="Title" required/>
+    <input name="isbn" placeholder="ISBN"/>
+    <input name="year" placeholder="Year" type="number"/>
+    <button type="submit">Add</button>
+</form>
+
+<table border="1" cellpadding="6">
+    <tr><th>ID</th><th>AuthorId</th><th>Title</th><th>ISBN</th><th>Year</th><th>Action</th></tr>
+    <tr th:each="b : ${books}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.author.id}"></td>
+        <td th:text="${b.title}"></td>
+        <td th:text="${b.isbn}"></td>
+        <td th:text="${b.publishedYear}"></td>
+        <td>
+            <form th:action="@{/books/{id}/delete(id=${b.id})}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<p><a href="/">Back</a></p>
+</body>
+</html>
