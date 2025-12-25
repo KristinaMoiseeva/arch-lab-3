@@ -18,7 +18,7 @@
 
 ## Ссылки
 
-lab3, xml:
+lab3, xml, json:
 
 - <http://localhost:8080/api/authors?format=xml>
 - <http://localhost:8080/api/books?format=xml>
